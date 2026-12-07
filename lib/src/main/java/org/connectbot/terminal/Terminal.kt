@@ -326,6 +326,7 @@ fun Terminal(
     selectionBackgroundColor: Color = Color.Unspecified,
     selectionForegroundColor: Color = Color.Unspecified,
     keyboardEnabled: Boolean = false,
+    imeEnglishKeyboard: Boolean = false,
     showSoftKeyboard: Boolean = true,
     focusRequester: FocusRequester = remember { FocusRequester() },
     onTerminalTap: () -> Unit = {},
@@ -357,6 +358,7 @@ fun Terminal(
         backgroundColor = backgroundColor,
         foregroundColor = foregroundColor,
         keyboardEnabled = keyboardEnabled,
+        imeEnglishKeyboard = imeEnglishKeyboard,
         showSoftKeyboard = showSoftKeyboard,
         focusRequester = focusRequester,
         onTerminalTap = onTerminalTap,
@@ -396,6 +398,7 @@ internal fun TerminalWithAccessibility(
     backgroundColor: Color = Color.Black,
     foregroundColor: Color = Color.White,
     keyboardEnabled: Boolean = false,
+    imeEnglishKeyboard: Boolean = false,
     showSoftKeyboard: Boolean = true,
     focusRequester: FocusRequester = remember { FocusRequester() },
     onTerminalTap: () -> Unit = {},
@@ -1934,6 +1937,7 @@ internal fun TerminalWithAccessibility(
                 },
                 update = { view ->
                     view.onPasteRequest = onPasteRequest
+                    view.imeEnglishKeyboard = imeEnglishKeyboard
                 },
                 modifier = Modifier
                     .size(1.dp)

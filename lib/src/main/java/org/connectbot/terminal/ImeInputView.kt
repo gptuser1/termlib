@@ -89,6 +89,23 @@ internal class ImeInputView(
             }
         }
 
+    /**
+     * Hint the IME to open in its ASCII/Latin layout for normal terminal input.
+     *
+     * The terminal is not a text editor, so the default input type is [EditorInfo.TYPE_NULL]
+     * and every variation bit is ignored by the IME. When this flag is on, the view reports
+     * a visible-password text field instead, which most IMEs map to their English keyboard.
+     * The user can still switch languages from the IME itself.
+     */
+    var imeEnglishKeyboard: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            if (windowToken != null) {
+                onRestartInput(this)
+            }
+        }
+
     internal var imeAllowed = true
         set(value) {
             if (field == value) return
@@ -190,11 +207,15 @@ internal class ImeInputView(
             outAttrs.initialSelEnd = 0
         } else {
             // Normal terminal mode:
+            // - TYPE_NULL: No special input processing, the IME only sends raw keys
             // - TYPE_TEXT_VARIATION_PASSWORD: Shows password-style keyboard with number rows
             // - TYPE_TEXT_VARIATION_VISIBLE_PASSWORD: Keeps text visible (we handle display ourselves)
             // - TYPE_TEXT_FLAG_NO_SUGGESTIONS: Disables autocomplete/suggestions
-            // - TYPE_NULL: No special input processing
-            outAttrs.inputType = EditorInfo.TYPE_NULL or
+            //
+            // With imeEnglishKeyboard the class becomes TYPE_CLASS_TEXT so the variation bits
+            // take effect and the IME opens in its English layout.
+            val inputClass = if (imeEnglishKeyboard) EditorInfo.TYPE_CLASS_TEXT else EditorInfo.TYPE_NULL
+            outAttrs.inputType = inputClass or
                 EditorInfo.TYPE_TEXT_VARIATION_PASSWORD or
                 EditorInfo.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
                 EditorInfo.TYPE_TEXT_FLAG_NO_SUGGESTIONS
